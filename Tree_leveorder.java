@@ -76,6 +76,33 @@ public class Tree_leveorder{
             return LST+RST+1;
         }
 
+         public static int SumOfNodes(Node root){
+            if(root==null){
+                return 0;
+            }
+
+            int LSum=SumOfNodes(root.left);
+            int RSum=SumOfNodes(root.right);
+
+            return LSum+RSum+root.data;
+        }
+
+        public static int Height(Node root){
+             if(root==null){
+                return 0;
+             }
+
+             int LST_height=Height(root.left);
+             int RST_height=Height(root.right);
+
+             int MaxHeight=Math.max(LST_height,RST_height)+1;
+
+             return MaxHeight;
+
+
+        }
+
+
     public static void main(String args[]){
         int nodes[]={1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
 
@@ -83,8 +110,11 @@ public class Tree_leveorder{
         Node root = tree.BuildTree(nodes);
 
         //System.out.println(root.data);
-        System.out.print(CountOfNodes(root));
+        // System.out.print(CountOfNodes(root));
+        //System.err.println(SumOfNodes(root));
 
+       
+        System.out.print( Height(root));
 
     }
 }
