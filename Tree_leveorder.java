@@ -1,4 +1,5 @@
 import java.util.*;
+import java.util.concurrent.CountDownLatch;
 public class Tree_leveorder{
     static class Node{
         int data;
@@ -44,7 +45,7 @@ public class Tree_leveorder{
             Node currNode = q.remove();
             if(currNode==null){
                 System.out.println();
-                
+
                 if(q.isEmpty()){
                     break;
                 }
@@ -63,13 +64,17 @@ public class Tree_leveorder{
 
             }
         }
-
-
-       
-
-
-
     }
+    public static int CountOfNodes(Node root){
+            if(root==null){
+                return 0;
+            }
+
+            int LST=CountOfNodes(root.left);
+            int RST=CountOfNodes(root.right);
+
+            return LST+RST+1;
+        }
 
     public static void main(String args[]){
         int nodes[]={1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
@@ -78,7 +83,7 @@ public class Tree_leveorder{
         Node root = tree.BuildTree(nodes);
 
         //System.out.println(root.data);
-    levelorder(root);
+        System.out.print(CountOfNodes(root));
 
 
     }
